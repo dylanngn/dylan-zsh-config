@@ -130,3 +130,7 @@ alias gdata-mosh='mosh inventum-host'
 alias gdata-cf-mosh='mosh inventum-host-cf'
 alias gtest='ssh -o ConnectTimeout=5 inventum-host "echo OK"'
 alias gtest-cf='ssh -o ConnectTimeout=5 inventum-host-cf "echo OK"'
+# This Mac mini — Termix target (Tailscale, personal only; NOT Gdata server)
+alias macmini='ssh macmini'
+alias macmini-mosh='mosh macmini'
+alias mmtest='ssh -o ConnectTimeout=5 macmini "echo OK"'
