@@ -1,14 +1,7 @@
 # rc/tools.zsh — lazy-loaded tool integrations (zoxide, fzf, fnm, pyenv, direnv, atuin, navi)
 
-# Zoxide (smart cd) — lazy init on first use
-zoxide_init_done=0
-function z() {
-  if [[ $zoxide_init_done -eq 0 ]]; then
-    eval "$(zoxide init zsh --cmd=z)"
-    zoxide_init_done=1
-  fi
-  zoxide "$@"
-}
+# Zoxide (smart cd) — eager init (fast enough)
+eval "$(zoxide init zsh --cmd=z)"
 alias zi='zoxide query -i'
 
 # FZF — keybindings and completion
@@ -37,11 +30,11 @@ export FZF_ALT_C_OPTS="
   --preview 'eza --tree --level=2 --color=always --icons=auto {}'
 "
 
-# FNM (fast node manager) — lazy init
+# FNM (fast node manager) — lazy init via wrapper
 fnm_init_done=0
 fnm() {
   if [[ $fnm_init_done -eq 0 ]]; then
-    eval "$(fnm env --use-on-cd --shell zsh)"
+    eval "$(command fnm env --use-on-cd --shell zsh)"
     fnm_init_done=1
   fi
   command fnm "$@"
@@ -100,8 +93,7 @@ if [[ -f ~/.hermes/hermes-agent/.hermes/bin/hermes ]]; then
   export HERMES_BIN=~/.hermes/hermes-agent/.hermes/bin/hermes
   export HERMES_CONFIG=~/.hermes/config.yaml
   export HERMES_ENV=~/.hermes/.env
-  # Ensure hermes wrapper in PATH
-  [[ -d ~/.local/bin ]] && export PATH="$HOME/.local/bin:$PATH"
+  # .local/bin already in PATH from .zshenv
   # Alias for convenience
   alias hermes-gateway='launchctl kickstart -k gui/$(id -u)/ai.hermes.gateway'
   alias hermes-logs='log stream --predicate "subsystem == \"ai.hermes.gateway\"" --level info'
