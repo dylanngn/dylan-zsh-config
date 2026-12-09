@@ -1,0 +1,179 @@
+# ~/.config/zsh/starship.toml — Compact prompt config
+# Matches tokyonight-night aesthetic, fast render, SSH-safe
+
+# Global
+add_newline = true
+command_timeout = 500
+scan_timeout = 10
+format = """
+$all
+$character"""
+
+# Character (prompt symbol)
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vicmd_symbol = "[❮](bold yellow)"
+
+# Directory (truncated, fish-style)
+[directory]
+style = "bold blue"
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = false
+format = "[$path]($style) "
+disable_home_replacement = false
+
+# Git branch + status (compact)
+[git_branch]
+style = "bold magenta"
+format = "[$symbol$branch]($style) "
+symbol = "󰊢 "
+
+[git_status]
+style = "bold yellow"
+format = '([$all_status]($style)) '
+conflicted = "="
+ahead = "↑"
+behind = "↓"
+diverged = "↕"
+untracked = "?"
+stashed = "$"
+modified = "!"
+deleted = "x"
+renamed = "»"
+typechanged = ""
+staged = "+"
+
+# Python venv
+[python]
+style = "bold cyan"
+format = '[$symbol$virtualenv]($style) '
+symbol = "🐍 "
+
+# Node version (only in node projects)
+[nodejs]
+style = "bold green"
+format = '[$symbol$version]($style) '
+symbol = "⬢ "
+disabled = false
+detect_files = ["package.json", "node_modules", "yarn.lock", "pnpm-lock.yaml", "bun.lockb"]
+
+# Rust
+[rust]
+style = "bold red"
+format = '[$symbol$version]($style) '
+symbol = "🦀 "
+detect_files = ["Cargo.toml", "Cargo.lock"]
+
+# Go
+[golang]
+style = "bold cyan"
+format = '[$symbol$version]($style) '
+symbol = "🐹 "
+detect_files = ["go.mod", "go.sum", "main.go"]
+
+# Docker context
+[docker_context]
+style = "bold blue"
+format = '[$symbol$context]($style) '
+symbol = "🐳 "
+disabled = true
+
+# Kubernetes
+[kubernetes]
+style = "bold cyan"
+format = '[$symbol$context]($style) '
+symbol = "☸ "
+disabled = true
+
+# AWS
+[aws]
+style = "bold yellow"
+format = '[$symbol$profile]($style) '
+symbol = "☁ "
+disabled = true
+
+# Exit code (only on failure)
+[status]
+style = "bold red"
+format = '[$symbol$common_meaning]($style) '
+symbol = "✘ "
+disabled = false
+
+# Command duration (only if > 2s)
+[cmd_duration]
+style = "bold yellow"
+format = "[$duration]($style) "
+min_time = 2_000
+show_milliseconds = false
+disabled = false
+
+# Jobs (background jobs count)
+[jobs]
+style = "bold cyan"
+format = '[$symbol$number]($style) '
+symbol = "⚙ "
+threshold = 1
+
+# Shell (show shell name if not zsh)
+[shell]
+style = "bold green"
+format = '[$symbol]($style) '
+symbol = "zsh "
+disabled = true
+
+# Time (disabled — use cmd_duration)
+[time]
+disabled = true
+
+# Username (only if SSH or root)
+[username]
+style_user = "bold yellow"
+style_root = "bold red"
+format = "[$user]($style) "
+show_always = false
+disabled = false
+
+# Hostname (only if SSH)
+[hostname]
+style = "bold yellow"
+format = "[$hostname]($style) "
+ssh_only = true
+disabled = false
+
+# Package version (disabled — too noisy)
+[package]
+disabled = true
+
+# Terraform (disabled by default)
+[terraform]
+disabled = true
+
+# Nix shell
+[nix_shell]
+disabled = true
+
+# Memory usage (disabled)
+[memory_usage]
+disabled = true
+
+# Battery (disabled on desktop)
+[battery]
+disabled = true
+
+# Custom: Odoo module detection
+[custom.odoo]
+command = "test -f __manifest__.py && echo 'odoo'"
+when = true
+format = '[$symbol]($style) '
+style = "bold purple"
+symbol = "🅾 "
+
+# Custom: Inventum project detection
+[custom.inventum]
+command = "test -d .inventum && echo 'inventum'"
+when = true
+format = '[$symbol]($style) '
+style = "bold cyan"
+symbol = "🏗 "

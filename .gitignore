@@ -1,0 +1,30 @@
+# Local overrides (secrets, machine-specific)
+rc/local.zsh
+*.local
+
+# Compiled zsh
+.zcompdump*
+.zsh_history
+.zsh_sessions/
+
+# Starship cache
+**/starship/cache/
+
+# Homebrew
+Brewfile.lock.json
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Temp
+*~
+.tmp/

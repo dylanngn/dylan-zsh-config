@@ -1,0 +1,31 @@
+# rc/local.zsh — machine-specific overrides and secrets
+# COPY THIS FILE TO local.zsh AND EDIT — local.zsh IS GITIGNORED
+# NEVER COMMIT SECRETS TO THE REPO
+
+# Example: API tokens (rotate after initial setup)
+# export INVENTUM_AI_TOKEN="eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9..."
+# export ANTHROPIC_API_KEY="sk-ant-..."
+# export OPENAI_API_KEY="sk-..."
+# export GITHUB_TOKEN="ghp_..."
+
+# Example: Machine-specific PATH additions
+# export PATH="/custom/path:$PATH"
+
+# Example: Work-specific config
+# export WORK_EMAIL="dylan@company.com"
+# export AWS_PROFILE="work"
+# export KUBECONFIG="$HOME/.kube/work-config"
+
+# Example: Local aliases
+# alias work='cd ~/work && workenv'
+# alias prod='kubectl config use-context production'
+
+# Example: Override prompt for this machine
+# export STARSHIP_CONFIG="$ZDOTDIR/starship.work.toml"
+
+# Example: Disable specific tools
+# export DISABLE_ATUIN=1
+# export DISABLE_NAVI=1
+
+# Local functions
+# mydeploy() { ... }
