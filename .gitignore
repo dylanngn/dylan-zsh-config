@@ -27,4 +27,4 @@ Brewfile.lock.json
 
 # Temp
 *~
-.tmp/
+.tmp/plugins/
