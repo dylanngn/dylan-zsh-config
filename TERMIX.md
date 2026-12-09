@@ -5,7 +5,8 @@
 ## What is done on this Mac mini (verified 2026-12-09)
 
 - Termix server **running** (Podman, not Docker): container `termix` Up, image `ghcr.io/termix-ssh/termix:26.12.0` pinned, volume `termix-data:/app/data`, `PORT=8080`, hardened (`cap_drop ALL` + `CHOWN DAC_OVERRIDE FOWNER SETUID SETGID KILL`, `no-new-privileges`).
-- **Bound to Tailscale IP only:** `100.123.228.87:8081->8080/tcp`. Verified `http://100.123.228.87:8081/` → `200`, `/health` → `{"status":"ok"}`, `http://127.0.0.1:8081/` → `000`. Port 8081 chosen because 8080 in the Podman VM is already held by SearXNG. Podman VM `podman-machine-default` (libkrun, 4 CPU/7GiB) was already running with firecrawl containers.
+- **Bound to Tailscale IP + localhost (Serve backend):** `100.123.228.87:8081->8080/tcp` (direct, phone can use `http://100.123.228.87:8081` in browser but Termix Mobile forces HTTPS — use Serve below) and `127.0.0.1:8082->8080/tcp` (localhost-only, Serve proxy target). Port 8081/8082 chosen because 8080 in the Podman VM is already held by SearXNG. Podman VM `podman-machine-default` (libkrun, 4 CPU/7GiB) was already running with firecrawl containers.
+- **HTTPS via Tailscale Serve (owner-enabled 2026-12-09):** `https://dylan-home-macmini.tailbee569.ts.net/` (tailnet-only) → proxy `http://127.0.0.1:8082`. Verified `https://dylan-home-macmini.tailbee569.ts.net/health` → `{"status":"ok"}`, root `200`. Plain-HTTP backend at `100.123.228.87:8081` kept for MacBook desktop linking diagnostics; use Serve HTTPS in Termix Mobile.
 - `mosh-server 1.4.0` installed (`brew install mosh`) — required on the target for mosh from phone/MacBook.
 - Dedicated key `~/.ssh/id_ed25519` ("dylan@macmini-termix") generated, pubkey in `~/.ssh/authorized_keys` (600). Private key never committed.
 - `~/.ssh/config`: `Host macmini` → `100.123.228.87`, user `dylan`, `IdentityFile ~/.ssh/id_ed25519`, `IdentitiesOnly yes`. `Host inventum-host` annotated `(Gdata server)`.
