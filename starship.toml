@@ -162,18 +162,18 @@ disabled = true
 [battery]
 disabled = true
 
-# Custom: Odoo module detection
+# Custom: Odoo module detection (shows 🅾 when __manifest__.py exists)
 [custom.odoo]
-command = "test -f __manifest__.py && echo 'odoo'"
+command = "test -f __manifest__.py -o -f __openerp__.py && echo '🅾 ' || echo ''"
 when = true
-format = '[$symbol]($style) '
+format = '$output'
 style = "bold purple"
-symbol = "🅾 "
+disabled = false
 
-# Custom: Inventum project detection
+# Custom: Inventum project detection (shows 🏗 when .inventum/ exists)
 [custom.inventum]
-command = "test -d .inventum && echo 'inventum'"
+command = "test -d .inventum && echo '🏗 ' || echo ''"
 when = true
-format = '[$symbol]($style) '
+format = '$output'
 style = "bold cyan"
-symbol = "🏗 "
+disabled = false
