@@ -80,12 +80,9 @@ if command -v navi >/dev/null; then
   eval "$(navi widget zsh)"
 fi
 
-# Clipboard history (clipy) — bind Ctrl+Shift+V
-if command -v clipy >/dev/null; then
-  bindkey '^V' cpyhist  # Ctrl+V for clipboard history (may conflict with paste)
-  alias cpy='pbcopy'
-  alias past='pbpaste'
-fi
+# Clipboard history (file-based) — bind Alt+V
+bindkey '^[v' cpyhist  # Alt+V for clipboard history
+alias past='pbpaste'
 
 # Homebrew completions (FPATH already updated by compinit in .zshrc)
 if type brew &>/dev/null; then

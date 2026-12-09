@@ -245,16 +245,63 @@ szsh() {
   exec zsh
 }
 
-# Clipboard history (requires clipy)
+# Clipboard history (file-based, works with pbcopy/pbpaste + fzf)
+# Stores clipboard history in ~/.local/share/clipboard_history
+CLIPBOARD_HISTORY_FILE="$HOME/.local/share/clipboard_history"
+CLIPBOARD_HISTORY_MAX=1000
+
+# Initialize clipboard history file
+[[ -f "$CLIPBOARD_HISTORY_FILE" ]] || mkdir -p "$(dirname "$CLIPBOARD_HISTORY_FILE")" && touch "$CLIPBOARD_HISTORY_FILE"
+
+# Copy to clipboard AND save to history
+cpy() {
+  if [[ -t 0 ]]; then
+    # Argument provided
+    echo -n "$*" | pbcopy
+  else
+    # Read from stdin
+    cat | pbcopy
+  fi
+  # Save to history (avoid duplicates)
+  local content=$(pbpaste)
+  if [[ -n "$content" ]]; then
+    # Remove if already exists, then prepend
+    grep -vxF "$content" "$CLIPBOARD_HISTORY_FILE" > "$CLIPBOARD_HISTORY_FILE.tmp" 2>/dev/null || true
+    echo "$content" > "$CLIPBOARD_HISTORY_FILE.new"
+    cat "$CLIPBOARD_HISTORY_FILE.tmp" >> "$CLIPBOARD_HISTORY_FILE.new" 2>/dev/null || true
+    # Limit history size
+    head -n "$CLIPBOARD_HISTORY_MAX" "$CLIPBOARD_HISTORY_FILE.new" > "$CLIPBOARD_HISTORY_FILE"
+    rm -f "$CLIPBOARD_HISTORY_FILE.tmp" "$CLIPBOARD_HISTORY_FILE.new"
+  fi
+}
+
+# Search clipboard history with fzf
 cpyhist() {
-  if ! command -v clipy >/dev/null; then
-    echo "clipy not installed. Run: brew install clipy"
+  if [[ ! -f "$CLIPBOARD_HISTORY_FILE" ]] || [[ ! -s "$CLIPBOARD_HISTORY_FILE" ]]; then
+    echo "No clipboard history yet"
     return 1
   fi
-  local item=$(clipy search 2>/dev/null | fzf --height 60% --reverse \
+  local item=$(tac "$CLIPBOARD_HISTORY_FILE" | fzf --height 60% --reverse \
     --preview 'echo {}' \
-    --header 'Enter to copy, Esc to cancel')
-  [[ -n $item ]] && echo "$item" | pbcopy && echo "Copied: ${item:0:50}..."
+    --header 'Enter to copy, Esc to cancel' \
+    --bind 'ctrl-y:execute-silent(echo -n {} | pbcopy)+abort')
+  [[ -n $item ]] && echo -n "$item" | pbcopy && echo "Copied: ${item:0:50}..."
+}
+
+# Clear clipboard history
+cpyclear() {
+  > "$CLIPBOARD_HISTORY_FILE"
+  echo "Clipboard history cleared"
+}
+
+# Quick copy file path
+cpfile() {
+  [[ -f "$1" ]] && realpath "$1" | cpy && echo "Copied: $(realpath "$1")" || echo "File not found"
+}
+
+# Quick copy directory path
+cpdir() {
+  [[ -d "$1" ]] && realpath "$1" | cpy && echo "Copied: $(realpath "$1")" || echo "Dir not found"
 }
 
 # Quick copy file path

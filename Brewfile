@@ -76,7 +76,7 @@ brew "grep"         # GNU grep
 brew "make"
 brew "cmake"
 brew "pkg-config"
-brew "clipy"        # Clipboard history manager
+# cask "clipy"      # Clipboard history manager (GUI, optional - we use file-based history)
 
 # ── Security ─────────────────────────────────────────────────────────
 brew "age"          # Encryption
