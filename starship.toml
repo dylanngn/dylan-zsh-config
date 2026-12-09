@@ -1,5 +1,5 @@
 # ~/.config/zsh/starship.toml — Compact prompt config
-# Matches tokyonight-night aesthetic, fast render, SSH-safe
+# Matches One Dark aesthetic (Atom-inspired), fast render, SSH-safe
 
 # Global
 add_newline = true
@@ -22,11 +22,11 @@ truncation_length = 3
 truncation_symbol = "…/"
 truncate_to_repo = false
 format = "[$path]($style) "
-disable_home_replacement = false
+disabled = false
 
 # Git branch + status (compact)
 [git_branch]
-style = "bold magenta"
+style = "bold purple"
 format = "[$symbol$branch]($style) "
 symbol = "󰊢 "
 
