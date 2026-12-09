@@ -1,5 +1,7 @@
 # Local overrides (secrets, machine-specific)
 rc/local.zsh
+rc/local.zsh.enc
+rc/local.zsh.plain
 *.local
 
 # Compiled zsh

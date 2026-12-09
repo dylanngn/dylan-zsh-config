@@ -89,10 +89,72 @@ fdps() {
   [[ -n $container ]] && docker exec -it "$container" sh
 }
 
-# Project finder
+# Project finder (enhanced with zoxide frecency, git preview, editor flags)
 proj() {
-  local dir=$(find ~/Volumes/Workspace/Projects -maxdepth 2 -type d -name '.git' 2>/dev/null | sed 's|/.git||' | fzf --height 40% --reverse)
-  [[ -n $dir ]] && cd "$dir"
+  local opts=""
+  if [[ "$1" == "--nvim" ]]; then
+    opts="--nvim"
+    shift
+  elif [[ "$1" == "--opencode" ]]; then
+    opts="--opencode"
+    shift
+  fi
+  
+  local dir=$(find ~/Volumes/Workspace/Projects /Volumes/Workspace -maxdepth 3 -type d -name '.git' 2>/dev/null | 
+    sed 's|/.git||' | 
+    fzf --height 60% --reverse \
+      --preview 'echo "→ {}"; git -C {} branch --show-current 2>/dev/null | sed "s/^/Branch: /"; git -C {} status --porcelain 2>/dev/null | head -5 | sed "s/^/  /"; ls -la {} | head -8' \
+      --preview-window=right:40%)
+  
+  [[ -n $dir ]] && cd "$dir" || return
+  
+  if [[ "$opts" == "--nvim" ]]; then
+    nvim .
+  elif [[ "$opts" == "--opencode" ]]; then
+    opencode .
+  fi
+}
+
+# Git worktree manager
+wt() {
+  case "$1" in
+    list|ls)
+      git worktree list
+      ;;
+    add|create)
+      if [[ -z "$2" ]]; then
+        echo "Usage: wt add <branch-name>"
+        return 1
+      fi
+      local branch="$2"
+      local worktree_dir="../$(basename $(git rev-parse --show-toplevel))-${branch}"
+      git worktree add "$worktree_dir" -b "$branch" && cd "$worktree_dir"
+      ;;
+    delete|remove)
+      if [[ -z "$2" ]]; then
+        echo "Usage: wt delete <branch-name>"
+        return 1
+      fi
+      git worktree remove "../$(basename $(git rev-parse --show-toplevel))-$2"
+      ;;
+    *)
+      echo "Usage: wt {list|add|delete} [branch]"
+      ;;
+  esac
+}
+
+# Open project in editor
+open-proj() {
+  local dir="${1:-.}"
+  case "$2" in
+    --nvim) nvim "$dir" ;;
+    --opencode) opencode "$dir" ;;
+    --both) 
+      nvim "$dir" &
+      opencode "$dir" &
+      ;;
+    *) echo "Usage: open-proj [dir] {--nvim|--opencode|--both}" ;;
+  esac
 }
 
 # Cheat sheet for commands
@@ -181,4 +243,48 @@ colortest() {
 # Reload zsh config
 szsh() {
   exec zsh
+}
+
+# Clipboard history (requires clipy)
+cpyhist() {
+  if ! command -v clipy >/dev/null; then
+    echo "clipy not installed. Run: brew install clipy"
+    return 1
+  fi
+  local item=$(clipy search 2>/dev/null | fzf --height 60% --reverse \
+    --preview 'echo {}' \
+    --header 'Enter to copy, Esc to cancel')
+  [[ -n $item ]] && echo "$item" | pbcopy && echo "Copied: ${item:0:50}..."
+}
+
+# Quick copy file path
+cpfile() {
+  [[ -f "$1" ]] && realpath "$1" | pbcopy && echo "Copied: $(realpath "$1")" || echo "File not found"
+}
+
+# Quick copy directory path
+cpdir() {
+  [[ -d "$1" ]] && realpath "$1" | pbcopy && echo "Copied: $(realpath "$1")" || echo "Dir not found"
+}
+
+# Tailscale host picker
+tssh() {
+  if ! command -v tailscale >/dev/null; then
+    echo "tailscale not installed"
+    return 1
+  fi
+  local host=$(tailscale status --json 2>/dev/null | 
+    jq -r '.Peer[] | "\(.HostName) \(.TailscaleIPs[0])"' 2>/dev/null | 
+    fzf --height 40% --reverse --header 'Select Tailnet Host' | 
+    awk '{print $2}')
+  [[ -n $host ]] && ssh "$host"
+}
+
+# List tailnet hosts
+tails() {
+  if ! command -v tailscale >/dev/null; then
+    echo "tailscale not installed"
+    return 1
+  fi
+  tailscale status --json 2>/dev/null | jq -r '.Peer[] | "\(.HostName)\t\(.TailscaleIPs[0])\t\(.Online)"' | column -t
 }

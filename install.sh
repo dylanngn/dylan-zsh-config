@@ -42,33 +42,10 @@ main() {
     git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting "$PLUGIN_DIR/zsh-syntax-highlighting"
   fi
 
-  # zsh-history-substring-search (for Up/Down bindings)
-  if [[ ! -d "$PLUGIN_DIR/zsh-history-substring-search" ]]; then
-    log "Cloning zsh-history-substring-search..."
-    git clone --depth=1 https://github.com/zsh-users/zsh-history-substring-search "$PLUGIN_DIR/zsh-history-substring-search"
-  fi
-
   ok "Plugins ready at $PLUGIN_DIR"
 
-  # 3. Source plugins in .zshrc (already done via rc/modules)
-  # Add plugin source lines if not present
-  ZSHRC="$REPO_DIR/.zshrc"
-  if ! grep -q "zsh-autosuggestions" "$ZSHRC"; then
-    log "Adding plugin sources to .zshrc..."
-    cat >> "$ZSHRC" <<'EOF'
-
-# Plugins (source after compinit)
-source $ZDOTDIR/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-source $ZDOTDIR/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source $ZDOTDIR/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
-
-# Autosuggest config
-ZSH_AUTOSUGGEST_STRATEGY=(history completion)
-ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
-ZSH_AUTOSUGGEST_USE_ASYNC=1
-EOF
-    ok "Plugin sources added"
-  fi
+  # Note: Plugin sources already configured in .zshrc
+  # (zsh-history-substring-search removed; using atuin instead)
 
   # 4. Create local.zsh from example if missing
   if [[ ! -f "$REPO_DIR/rc/local.zsh" ]]; then

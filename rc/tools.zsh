@@ -71,11 +71,20 @@ fi
 if command -v atuin >/dev/null; then
   eval "$(atuin init zsh --disable-up-arrow)"
   bindkey '^R' atuin-search
+  bindkey '^[[A' atuin-search  # Ctrl+Up to search history
+  bindkey '^[[B' atuin-search  # Ctrl+Down
 fi
 
 # Navi (cheatsheets)
 if command -v navi >/dev/null; then
   eval "$(navi widget zsh)"
+fi
+
+# Clipboard history (clipy) — bind Ctrl+Shift+V
+if command -v clipy >/dev/null; then
+  bindkey '^V' cpyhist  # Ctrl+V for clipboard history (may conflict with paste)
+  alias cpy='pbcopy'
+  alias past='pbpaste'
 fi
 
 # Homebrew completions (FPATH already updated by compinit in .zshrc)

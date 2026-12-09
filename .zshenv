@@ -37,6 +37,9 @@ path=(
 )
 export PATH
 
+# opencode (binary install)
+[[ -d $HOME/.opencode/bin ]] && path=($HOME/.opencode/bin $path)
+
 # Language runtimes (lazy-loaded in rc/tools.zsh, but ensure shims on PATH)
 # fnm (Node.js) - adds itself via fnm env
 # pyenv (Python) - adds itself via pyenv init

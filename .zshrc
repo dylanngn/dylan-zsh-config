@@ -45,7 +45,12 @@ done
 eval "$(starship init zsh)"
 
 # Load local overrides (secrets, machine-specific) — gitignored
-[[ -f $ZDOTDIR/rc/local.zsh ]] && source $ZDOTDIR/rc/local.zsh
+# sops-encrypted version takes priority
+if [[ -f $ZDOTDIR/rc/local.zsh.enc ]]; then
+  eval "$(sops -d $ZDOTDIR/rc/local.zsh.enc 2>/dev/null)"
+elif [[ -f $ZDOTDIR/rc/local.zsh ]]; then
+  source $ZDOTDIR/rc/local.zsh
+fi
 
 # Load local functions
 [[ -f $ZDOTDIR/rc/functions.zsh ]] && source $ZDOTDIR/rc/functions.zsh
@@ -54,7 +59,7 @@ eval "$(starship init zsh)"
 if [[ -t 0 ]]; then
   source $ZDOTDIR/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
   source $ZDOTDIR/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-  source $ZDOTDIR/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
+  # zsh-history-substring-search removed (use atuin instead)
 
   # Autosuggest config
   ZSH_AUTOSUGGEST_STRATEGY=(history completion)

@@ -142,6 +142,14 @@ format = "[$hostname]($style) "
 ssh_only = true
 disabled = false
 
+# Custom: SSH session indicator (shows 📡 when in SSH session)
+[custom.ssh]
+command = "echo $SSH_CONNECTION | grep -q . && echo '📡 ' || echo ''"
+when = true
+format = '$output'
+style = "bold red"
+disabled = false
+
 # Package version (disabled — too noisy)
 [package]
 disabled = true
