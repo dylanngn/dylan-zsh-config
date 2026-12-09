@@ -1,9 +1,11 @@
 # Termix — Personal SSH Manager (2026-12-09)
 
-**Decision:** Apps-only Termix (desktop + mobile, **no server**), personal use on this Mac mini only. Termix managed hosts are ours, **not Gdata server** (`inventum-host` = Gdata server stays outside Termix). Second MacBook: `dylan-smg-mbp` (100.124.249.120).
+**Decision (rev. 2, 2026-12-09):** Podman server hub on this Mac mini (pinned `26.12.0`) + Termix clients on phone/MacBook. Replaces the apps-only plan. Termix managed hosts are personal only. Termix managed hosts are ours, **not Gdata server** (`inventum-host` = Gdata server stays outside Termix). Second MacBook: `dylan-smg-mbp` (100.124.249.120).
 
 ## What is done on this Mac mini (verified 2026-12-09)
 
+- Termix server **running** (Podman, not Docker): container `termix` Up, image `ghcr.io/termix-ssh/termix:26.12.0` pinned, volume `termix-data:/app/data`, `PORT=8080`, hardened (`cap_drop ALL` + `CHOWN DAC_OVERRIDE FOWNER SETUID SETGID KILL`, `no-new-privileges`).
+- **Bound to Tailscale IP only:** `100.123.228.87:8081->8080/tcp`. Verified `http://100.123.228.87:8081/` → `200`, `/health` → `{"status":"ok"}`, `http://127.0.0.1:8081/` → `000`. Port 8081 chosen because 8080 in the Podman VM is already held by SearXNG. Podman VM `podman-machine-default` (libkrun, 4 CPU/7GiB) was already running with firecrawl containers.
 - `mosh-server 1.4.0` installed (`brew install mosh`) — required on the target for mosh from phone/MacBook.
 - Dedicated key `~/.ssh/id_ed25519` ("dylan@macmini-termix") generated, pubkey in `~/.ssh/authorized_keys` (600). Private key never committed.
 - `~/.ssh/config`: `Host macmini` → `100.123.228.87`, user `dylan`, `IdentityFile ~/.ssh/id_ed25519`, `IdentitiesOnly yes`. `Host inventum-host` annotated `(Gdata server)`.
