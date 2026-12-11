@@ -20,6 +20,7 @@ brew "procs"        # ps replacement
 brew "hyperfine"    # benchmark
 brew "tealdeer"     # man pages (tldr)
 brew "zellij"       # terminal multiplexer (alt to tmux)
+brew "tmux"         # terminal multiplexer (primary, Termix tmux attach)
 
 # ── Git ──────────────────────────────────────────────────────────────
 brew "git"
