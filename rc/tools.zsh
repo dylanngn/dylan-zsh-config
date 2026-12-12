@@ -4,6 +4,11 @@
 eval "$(zoxide init zsh --cmd=z)"
 alias zi='zoxide query -i'
 
+# thefuck (command correction) — alias eval is cheap; binary is Python at call time
+if command -v thefuck >/dev/null; then
+  alias fuck='thefuck'
+fi
+
 # FZF — keybindings and completion
 if [[ -f /opt/homebrew/opt/fzf/shell/key-bindings.zsh ]]; then
   source /opt/homebrew/opt/fzf/shell/key-bindings.zsh

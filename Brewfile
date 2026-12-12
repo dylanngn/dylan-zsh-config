@@ -19,6 +19,7 @@ brew "dust"         # du replacement
 brew "procs"        # ps replacement
 brew "hyperfine"    # benchmark
 brew "tealdeer"     # man pages (tldr)
+brew "thefuck"      # command correction (fuck alias)
 brew "zellij"       # terminal multiplexer (alt to tmux)
 brew "tmux"         # terminal multiplexer (primary, Termix tmux attach)
 
