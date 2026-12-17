@@ -44,8 +44,8 @@ compress() {
   fi
 }
 
-# Gh: open github repo in browser
-gh() {
+# Gho: open github repo in browser (never name this `gh`, it shadows the GitHub CLI)
+gho() {
   if [[ -n $1 ]]; then
     open "https://github.com/$1"
   else

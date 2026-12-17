@@ -87,7 +87,7 @@ exec zsh
 | `fk` | Fuzzy kill process |
 | `fdps` | Fuzzy docker exec |
 | `ts <name>` | Tmux sessionizer |
-| `gh [user/repo]` | Open GitHub in browser |
+| `gho [user/repo]` | Open GitHub in browser |
 | `cdf` | Cd to git root |
 | `cheat <cmd>` | cheat.sh |
 | `json / y2j` | JSON pretty / YAML→JSON |
