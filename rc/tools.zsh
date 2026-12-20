@@ -98,14 +98,3 @@ fi
 if [[ -f /Applications/Docker.app/Contents/Resources/etc/docker.zsh-completion ]]; then
   fpath=(/Applications/Docker.app/Contents/Resources/etc $fpath)
 fi
-
-# Hermes Agent — lazy init
-if [[ -f ~/.hermes/hermes-agent/.hermes/bin/hermes ]]; then
-  export HERMES_BIN=~/.hermes/hermes-agent/.hermes/bin/hermes
-  export HERMES_CONFIG=~/.hermes/config.yaml
-  export HERMES_ENV=~/.hermes/.env
-  # .local/bin already in PATH from .zshenv
-  # Alias for convenience
-  alias hermes-gateway='launchctl kickstart -k gui/$(id -u)/ai.hermes.gateway'
-  alias hermes-logs='log stream --predicate "subsystem == \"ai.hermes.gateway\"" --level info'
-fi

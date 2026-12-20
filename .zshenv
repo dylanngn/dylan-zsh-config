@@ -20,7 +20,7 @@ export HOMEBREW_PREFIX=/opt/homebrew
 export PATH="/usr/bin:/bin:/usr/sbin:/sbin"
 typeset -U path
 path=(
-  $HOME/.local/bin              # User scripts (hermes, etc.)
+  $HOME/.local/bin              # User scripts
   $HOME/.cargo/bin              # Rust (rustup)
   $HOMEBREW_PREFIX/bin          # Homebrew formulae
   $HOMEBREW_PREFIX/sbin         # Homebrew sbin
